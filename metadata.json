@@ -1,0 +1,6 @@
+{
+  "name": "Daylist",
+  "description": "A clean, fast to-do list app to add, edit, complete, filter, and organize tasks saved directly in your browser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,266 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Default Theme: Matcha Paper (Matte Botanical Stationery — zero glassmorphism) */
+:root,
+[data-theme="paper"] {
+  color-scheme: light;
+  --bg-canvas: #edf1ec;
+  --bg-sidebar: #e4ebe3;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f4f7f3;
+  --bg-control: #dfe7de;
+  --border-hairline: #cfd9ce;
+  --border-subtle: #e4eae3;
+  --dot-color: rgba(22, 36, 28, 0.085);
+  --text-primary: #16241c;
+  --text-secondary: #465d4f;
+  --text-muted: #5c7365;
+  --accent: #1e5c43;
+  --accent-hover: #174935;
+  --accent-ink: #ffffff;
+  --accent-soft: #e2eee7;
+  --done: #1e6b47;
+  --danger: #b4322b;
+  --danger-soft: #fbeeed;
+  --warn: #945909;
+  --sheet-shadow: 0 1px 2px rgba(22, 36, 28, 0.04), 0 14px 32px -18px rgba(22, 36, 28, 0.16);
+  --toast-bg: #16241c;
+  --toast-ink: #f4f7f3;
+  --toast-accent: #8ad6b1;
+}
+
+/* Alternate Light Theme: Nordic Ink (Swiss Editorial Planner) */
+[data-theme="swiss"] {
+  color-scheme: light;
+  --bg-canvas: #f2f2f0;
+  --bg-sidebar: #e7e7e4;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f7f7f5;
+  --bg-control: #e2e2de;
+  --border-hairline: #d1d1cc;
+  --border-subtle: #e8e8e4;
+  --dot-color: rgba(20, 22, 25, 0.08);
+  --text-primary: #141619;
+  --text-secondary: #494e56;
+  --text-muted: #5f646d;
+  --accent: #b83b2a;
+  --accent-hover: #992e1f;
+  --accent-ink: #ffffff;
+  --accent-soft: #f8e9e6;
+  --done: #1e6b47;
+  --danger: #b83b2a;
+  --danger-soft: #f8e9e6;
+  --warn: #945909;
+  --sheet-shadow: 0 1px 2px rgba(20, 22, 25, 0.05), 0 12px 26px -16px rgba(20, 22, 25, 0.15);
+  --toast-bg: #141619;
+  --toast-ink: #f7f7f5;
+  --toast-accent: #f39c8e;
+}
+
+/* Alternate Dark Theme: Midnight Moss (Matte Pine-Slate Editorial) */
+[data-theme="night"] {
+  color-scheme: dark;
+  --bg-canvas: #0e1412;
+  --bg-sidebar: #0a0f0d;
+  --bg-surface: #151e1a;
+  --bg-surface-muted: #1b2621;
+  --bg-control: #212e28;
+  --border-hairline: #283630;
+  --border-subtle: #1f2b26;
+  --dot-color: rgba(233, 240, 235, 0.055);
+  --text-primary: #e9f0eb;
+  --text-secondary: #a8b9b0;
+  --text-muted: #82988d;
+  --accent: #5cb88e;
+  --accent-hover: #71c69f;
+  --accent-ink: #0b1510;
+  --accent-soft: #1f3329;
+  --done: #5cb88e;
+  --danger: #ef7c74;
+  --danger-soft: #2e1b1a;
+  --warn: #e5b259;
+  --sheet-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 18px 36px -18px rgba(0, 0, 0, 0.55);
+  --toast-bg: #e9f0eb;
+  --toast-ink: #121a16;
+  --toast-accent: #1c6b48;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+  }
+
+  button,
+  select,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+/* Tactile dot-grid stationery canvas — matte, zero blur */
+.paper-canvas {
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.paper-sheet {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--sheet-shadow);
+}
+
+/* Smooth theme palette transitions */
+.paper-canvas,
+.paper-sheet,
+.theme-transition {
+  transition:
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Tactile stationery motion keyframes (compositor-only: transform + opacity) */
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes taskEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes checkPop {
+  0% {
+    transform: scale(0.8);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes toastEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawerEnter {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes backdropEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-view-enter {
+  animation: viewEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-task-enter {
+  animation: taskEnter 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-panel-enter {
+  animation: panelEnter 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-check-pop {
+  animation: checkPop 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-toast-enter {
+  animation: toastEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawer-enter {
+  animation: drawerEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-backdrop-enter {
+  animation: backdropEnter 180ms ease-out both;
+}
+
+.stagger-1 {
+  animation-delay: 0ms;
+}
+.stagger-2 {
+  animation-delay: 45ms;
+}
+.stagger-3 {
+  animation-delay: 90ms;
+}
+
+/* Smooth reduced-motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
