@@ -2,6 +2,9 @@
 
 A calm, matte editorial to-do list web app for organizing tasks, custom categories, due dates, priorities, and weekly progress—saved directly in your browser using `localStorage`.
 
+## Live Demo
+[Open Daylist App](https://daylist-5582.ai.studio/)
+
 ## Screenshots
 
 ### Managing & completing tasks (Paper theme)
