@@ -2,6 +2,26 @@
 
 A calm, matte editorial to-do list web app for organizing tasks, custom categories, due dates, priorities, and weekly progress—saved directly in your browser using `localStorage`.
 
+## Screenshots
+
+### Managing & completing tasks (Paper theme)
+
+Add tasks quickly, filter by status or priority, track progress at the top of the sheet, and mark items complete with clean typographic hierarchy.
+
+![Daylist All Tasks view in Paper theme showing active and completed tasks](docs/screenshots/tasks-paper.jpg)
+
+### Editing tasks & creating custom categories (Swiss theme)
+
+Expand task details to attach notes, priorities, due dates, and assign tasks to your own custom categories inline—then edit any row directly in place.
+
+![Daylist Today view in Swiss theme showing task details, custom category selection, and inline editing](docs/screenshots/edit-category-swiss.jpg)
+
+### Tracking progress & workload (Night theme)
+
+Open **Insights** to review completed tasks over the past 7 days, upcoming schedule, tasks by category, and active priority breakdown.
+
+![Daylist Insights view in Night theme showing weekly charts, category breakdown, and priority donut chart](docs/screenshots/insights-night.jpg)
+
 ## Features
 
 - **Task management (CRUD):** Quickly add tasks with optional notes, categories, priorities (`None`, `Low`, `Medium`, `High`), and due dates; edit inline; mark complete; delete with undo toast; and clear completed tasks.
